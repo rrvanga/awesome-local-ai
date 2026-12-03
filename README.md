@@ -68,6 +68,7 @@ Downloadable weights with permissive-to-open licenses. Pick by your VRAM budget.
 Chat interfaces that talk to the runtimes above.
 
 - [Open WebUI](https://github.com/open-webui/open-webui) — Full-featured ChatGPT-style UI with RAG, tools, and multi-user support. The most popular local frontend.
+- [Orkas](https://github.com/Orkas-AI/Orkas) — Open-source desktop workspace for directing agents over project files with a compatible local OpenAI-style model endpoint.
 - [SillyTavern](https://github.com/SillyTavern/SillyTavern) — Roleplay/character-focused frontend with deep lore and prompt control.
 - [Continue](https://github.com/continuedev/continue) — Open-source AI code assistant that can point at a local model instead of an API.
 - [Jan](https://jan.ai) — Local-first AI app with a clean desktop UI, model hub, and API server.
