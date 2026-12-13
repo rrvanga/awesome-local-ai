@@ -3,7 +3,7 @@
 
 The job of this script is to *find* broken links, not to guess replacements —
 a dead link's fix (new URL? retired project?) is a judgement call, so the
-script reports and exits non-zero only on a hard schema problem, not on 404s.
+script reports broken links and exits 1 for them rather than attempting edits.
 
 Usage:
   python3 scripts/check-links.py           # human-readable report
@@ -13,8 +13,9 @@ Usage:
 Exit codes:
   0 = all links reachable
   1 = one or more links broken (see report)
-  2 = could not read README.md
+  2 = usage error, or could not read README.md
 """
+import argparse
 import json
 import re
 import ssl
@@ -64,9 +65,22 @@ def probe(url: str) -> tuple[str, int | str]:
     return ("warn", "unknown")
 
 
-def main() -> int:
-    quiet = "--quiet" in sys.argv
-    as_json = "--json" in sys.argv
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        description="Check every URL in README.md for link rot. Read-only: never edits the README.",
+    )
+    out = p.add_mutually_exclusive_group()
+    out.add_argument("-q", "--quiet", action="store_true",
+                     help="print only broken links")
+    out.add_argument("-j", "--json", action="store_true",
+                     help="emit machine-readable JSON")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    quiet = args.quiet
+    as_json = args.json
 
     try:
         text = README.read_text(encoding="utf-8")
