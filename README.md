@@ -117,6 +117,7 @@ Choosing hardware and sizing models before you spend money.
 - [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) — The hub of local-AI builds, VRAM math, and real-world tokens/sec reports.
 - [HF GPU VRAM guide](https://huggingface.co/docs/transformers/model_memory_anatomy) — How model params + quantization map to memory footprint.
 - [NVIDIA consumer GPU lineup](https://www.nvidia.com/en-us/geforce/graphics-cards/) — VRAM tiers for the current generation (the 16GB vs 24GB decision matters enormously here).
+- [RunOnMine](https://runonmine.com/methodology) — Explains how to estimate a local model’s Q4 memory budget from its total parameter count, including overhead and headroom.
 - [Rule-of-thumb VRAM formula](https://github.com/ggml-org/llama.cpp/discussions/4087) — Params × bytes-per-weight × 1.2 overhead ≈ VRAM needed; the number to know before any download.
 
 ---
